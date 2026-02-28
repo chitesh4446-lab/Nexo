@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXO - Stock Photos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+    <div class="logo">
+        <img src="522.png" alt="NEXO Logo">
+    </div>
+
+    <div class="nav-right">
+        <button onclick="goHome()" id="backBtn" style="display:none;">⬅ Back</button>
+
+        <div class="nav-item">
+            <button class="nav-btn" id="loginBtn">Login</button>
+
+            <div class="dropdown" id="userDropdown" style="display:none;">
+                <a href="#">Wishlist</a>
+                <a href="#">Download History</a>
+                <a href="#">Upgrade to Premium</a>
+                <a href="#" id="logoutBtn">Logout</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero-wrapper">
+
+  <div class="hero-box">
+
+    <div class="hero-slider">
+      <div class="hero-slide slide1"></div>
+      <div class="hero-slide slide2"></div>
+      <div class="hero-slide slide3"></div>
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <h1>Stunning royalty-free images & stock</h1>
+
+      <div class="search-wrapper">
+        <input type="text" placeholder="Search for free images...">
+        <button>Search</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= FOLDERS ================= -->
+<section class="folders-section" id="folderSection">
+
+  <h2>Browse Folders</h2>
+
+  <div class="folder-grid">
+
+    <div class="folder-card" onclick="openFolder('nature','Nature')">
+      <img src="https://picsum.photos/600/400?forest">
+      <p>Nature</p>
+    </div>
+
+    <div class="folder-card" onclick="openFolder('city','City')">
+      <img src="https://picsum.photos/600/400?city">
+      <p>City</p>
+    </div>
+
+    <div class="folder-card" onclick="openFolder('fashion','Fashion')">
+      <img src="https://picsum.photos/600/400?fashion">
+      <p>Fashion</p>
+    </div>
+
+    <div class="folder-card" onclick="openFolder('animals','Animals')">
+      <img src="https://picsum.photos/600/400?animal">
+      <p>Animals</p>
+    </div>
+
+    <div class="folder-card" onclick="openFolder('technology','Technology')">
+      <img src="https://picsum.photos/600/400?technology">
+      <p>Technology</p>
+    </div>
+
+    <div class="folder-card" onclick="openFolder('travel','Travel')">
+      <img src="https://picsum.photos/600/400?travel">
+      <p>Travel</p>
+    </div>
+
+    <div class="folder-card" onclick="openFolder('food','Food')">
+      <img src="https://picsum.photos/600/400?food">
+      <p>Food</p>
+    </div>
+
+    <div class="folder-card" onclick="openFolder('sports','Sports')">
+      <img src="https://picsum.photos/600/400?sports">
+      <p>Sports</p>
+    </div>
+
+    <div class="folder-card" onclick="openFolder('cars','Cars')">
+      <img src="https://picsum.photos/600/400?car">
+      <p>Cars</p>
+    </div>
+
+    <div class="folder-card" onclick="openFolder('abstract','Abstract')">
+      <img src="https://picsum.photos/600/400?abstract">
+      <p>Abstract</p>
+    </div>
+
+  </div>
+
+</section>
+<!-- ================= BROWSE CATEGORIES ================= -->
+<section class="categories-section">
+
+  <h2>Browse All Categories</h2>
+
+  <div class="categories-grid">
+
+    <div class="cat-col">
+      <a onclick="openFolder('nature','Nature')">Nature and landscapes</a>
+      <a onclick="openFolder('jobs','Jobs and careers')">Jobs and careers</a>
+      <a onclick="openFolder('animals','Pets and animals')">Pets and animals</a>
+      <a onclick="openFolder('business','Business and finance')">Business and finance</a>
+      <a onclick="openFolder('technology','Science and technology')">Science and technology</a>
+      <a onclick="openFolder('fitness','Fitness and wellness')">Fitness and wellness</a>
+      <a onclick="openFolder('fashion','Fashion and beauty')">Fashion and beauty</a>
+      <a onclick="openFolder('sports','Sports and recreation')">Sports and recreation</a>
+    </div>
+
+    <div class="cat-col">
+      <a onclick="openFolder('education','Education')">Education</a>
+      <a onclick="openFolder('family','Family')">Family</a>
+      <a onclick="openFolder('health','Healthcare and medicine')">Healthcare and medicine</a>
+      <a onclick="openFolder('food','Food and drink')">Food and drink</a>
+      <a onclick="openFolder('travel','Travel destinations')">Travel destinations</a>
+      <a onclick="openFolder('architecture','Architecture')">Architecture</a>
+      <a onclick="openFolder('transport','Transportation')">Transportation</a>
+      <a onclick="openFolder('adventure','Adventure videos')">Adventure videos</a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= PHOTOS ================= -->
+<section class="gallery">
+
+  <h2 id="sectionTitle" style="display:none;"></h2>
+
+  <div id="photoContainer" class="image-grid"></div>
+
+</section>
+
+<!-- ================= LOGIN MODAL ================= -->
+<div id="loginModal"
+style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); justify-content:center; align-items:center;">
+
+  <div style="background:white; padding:30px; border-radius:10px; width:300px; text-align:center;">
+    <h3>Login to NEXO</h3>
+
+    <button onclick="googleLogin()" style="width:100%; margin-bottom:10px;">
+      Continue with Google
+    </button>
+
+    <button onclick="yahooLogin()" style="width:100%; margin-bottom:10px;">
+      Continue with Yahoo
+    </button>
+
+    <button onclick="closeModal()" style="width:100%; margin-top:15px;">
+      Close
+    </button>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+<div class="footer-container">
+
+<div class="footer-left">
+<h3>NEXO</h3>
+<p>Premium quality stock images platform.</p>
+<p>Contact: nexo2026@gmail.com</p>
+<p>YouTube | Instagram</p>
+<p style="margin-top:10px; font-size:14px;">
+  Developed by <strong>Chitesh Kaushik</strong>
+</p>
+</div>
+
+<div class="footer-premium">
+<h4>Premium Benefits</h4>
+<p>✔ High Resolution Downloads</p>
+<p>✔ No Watermark Images</p>
+<p>✔ Commercial License</p>
+<p>✔ Early Access Content</p>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 NEXO
+</div>
+</footer>
+
+<!-- ================= FIREBASE ================= -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+<!-- ================= YOUR JS ================= -->
+<script src="Script.js"></script>
+
+</body>
+</html>
